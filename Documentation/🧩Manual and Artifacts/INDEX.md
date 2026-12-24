@@ -7,5 +7,6 @@ How to use it and how it is built.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITORS.KiCad — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITORS.KiCad |
 <!-- /wiki:index -->
