@@ -73,3 +73,29 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 |---|---|
 | KiCad netlist, version "E" | Download .net |
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
+
+## Other exports and formats
+
+| Item | Contract | Kept by |
+|---|---|---|
+| netlist object | `{id, name, blockType: "kicad"\|"kicad_netlist", components: [{ref, value, footprint, description, lib, part, bimId, listed, pins: [{number, name, type}]}], nets: [{name, code, nodes: [{ref, pin}]}]}` | [`js/netlistIfc.js:33`](../../js/netlistIfc.js#L33) |
+| `netlistFromBlock`, `blockFromNetlist` | the DATATYPE.KiCad block shape `{type: "kicad_netlist", components, nets}` | [`js/netlistIfc.js:107`](../../js/netlistIfc.js#L107) [`js/netlistIfc.js:137`](../../js/netlistIfc.js#L137) |
+| `flowOf`, `netSystemOf` | KiCad pin type to IFC flow direction; net name to EARTHING, ELECTRICAL or SIGNAL | [`js/netlistIfc.js:152`](../../js/netlistIfc.js#L152) [`js/netlistIfc.js:161`](../../js/netlistIfc.js#L161) |
+| `partTypeEntity`, `partIfcUrl`, `bimApi` | BIM part type lookup | [`js/netlistIfc.js:200`](../../js/netlistIfc.js#L200) [`js/netlistIfc.js:173`](../../js/netlistIfc.js#L173) |
+| IFC property sets | `APK_KiCadNetlist` (Schema, NetlistId, BlockType), `APK_KiCadComponent` (Value, Footprint, Library, Symbol, BimPart, Listed), `APK_KiCadPin` (ElectricalType), `APK_KiCadNet` (Code) | [`js/netlistIfc.js:11`](../../js/netlistIfc.js#L11) |
+| part request | `Accept: model/step, application/x-step`; the text must start `ISO-10303-21` | [`js/netlistIfc.js:188`](../../js/netlistIfc.js#L188) |
+| block defaults | `id` `kicad_<time>`, `projectName`; each component `{ref, value, footprint, description, bimId?, pins}` | [`js/kicadModel.js:8`](../../js/kicadModel.js#L8) |
+| discovered row | `{id, name, mac, serial, vendor, protocols, ips, state, why}` | [`js/softappLink.js:43`](../../js/softappLink.js#L43) |
+| tables | APKTable ids `kicad-pins`, `kicad-discovered` | [`js/app.js:130`](../../js/app.js#L130) |
+| `vendor-ifc.mjs [--check]` | builds `vendor/apk-contracts/apk-ifc.js` from `contracts/src/ifc`; `--check` exits 1 when stale | [`scripts/vendor-ifc.mjs:47`](../../scripts/vendor-ifc.mjs#L47) |
+| `validate-ifc.py` output | one JSON object per file: `file, schema, statements, first, pset_problems, connection_problems, ids, ids_failed, nets, checks, oracle` | [`scripts/validate-ifc.py:96`](../../scripts/validate-ifc.py#L96) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, package.json, config/discovered.json, index.html, js/*.js, scripts/*.
+
+Not read: README.md, css/theme.css, test/*.mjs, test/fixtures/*.
+
+Rows above that concern the files that were not read were not re-checked.
